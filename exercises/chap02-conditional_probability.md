@@ -296,6 +296,101 @@ P(A|B_1,B_2,B_3^c) &= \frac{P(A)P(B_1,B_2,B_3^c|A)}{P(B_1,B_2,B_3^c)} \\
 \end{align*}
 $$
 
+## Problem 13
+设事件$D$表示感染了该疾病，事件$A$表示A公司的测试准确，事件B表示B公司的测试准确。由题设可知，$P(D)=0.01$，$P(A|D)==P(A|D^c)=0.95$。
+
+**(a)**
+
+我们需要知道A公司以及B公司的准确率。由B公司的测试方法可知，$P(B|D)=0$以及$P(B|D^c)=1$。
+
+由全概公式可知：
+
+$$
+\begin{align*}
+P(A) &= P(D)P(A|D) + P(D^c)P(A|D^c) \\
+&= 0.01*0.95 + 0.99*0.95 \\
+&= 0.95
+\end{align*}
+$$
+
+$$
+\begin{align*}
+P(B) &= P(D)P(B|D) + P(D^c)P(B|D^c) \\
+&= 0.01*0 + 0.99*1 \\
+&= 0.99
+\end{align*}
+$$
+
+因此公司B的准确率确实高于公司A。
+
+**(b)**
+
+因为对于疾病监测，我们更关心的是测试的灵敏度，即倾向于不要漏掉患病
+的人。而A公司的灵敏度为0.95，B公司的灵敏度为0。
+
+**(c)**
+
+1. 如果灵敏度和特异度相同，都为$x$，由$0.01x+0.99x > 0.99$可知，$x > 0.99$即可。
+2. 如果灵敏度为1，设特异度为$x$，由$0.01*1 + 0.99x > 0.99$可知，$x > \frac{98}{99}$即可。
+3. 如果特异度为1，设灵敏度为$x$，由$0.01x + 0.99*1 > 0.99$可知，$x > 0$即可。
+
+## Problem 14
+**(a)**
+
+直觉上，$P(A|B)$高一些。因为报警装置是为了防盗，如果Peter被盗了的话，装报警装置的概率会高一些。
+
+**(b)**
+
+直觉上，$P(B|A^c)$高一些。因为报警装置可以防盗窃，因此如果没装报警
+装置的话，被盗窃的概率高一些。
+
+**(c)**
+
+由$P(A|B) > P(A|B^c)$可以推出：
+
+$$
+\begin{align*}
+P(A|B) > P(A|B^c) &\implies \\
+P(A|B) - P(A|B^c) > 0 &\implies \\
+\frac{P(A \cap B)}{P(B)} - \frac{P(A)P(B^c|A)}{P(B^c)} > 0 &\implies \\
+\frac{P(A \cap B)}{P(B)} - \frac{P(A)(1-P(B|A))}{P(B^c)} > 0 &\implies \\
+\frac{P(B^c)P(A \cap B) - P(B)P(A)(1-P(B|A))}{P(B)P(B^c)} > 0 &\implies \\
+P(B^c)P(A \cap B) - P(B)P(A)(1-P(B|A)) > 0 &\implies \\
+(1-P(B))P(A \cap B) - P(B)(P(A) - P(A \cap B)) > 0 &\implies \\
+P(A \cap B) - P(B)P(A \cap B) - P(A)P(B) + P(B)P(A \cap B) > 0 \implies \\
+P(A \cap B) - P(A)P(B) > 0 &\implies \\
+P(A \cap B) > P(A)P(B)
+\end{align*}
+$$
+
+我们比较$P(B|A)$和$P(B|A^c)$：
+
+$$
+\begin{align*}
+P(B|A) - P(B|A^c)
+&= \frac{P(A \cap B)}{P(A)} - \frac{P(B)P(A^c|B)}{P(A^c)} \\
+&= \frac{P(A \cap B)}{P(A)} - \frac{P(B)(1-P(A|B))}{P(A^c)} \\
+&= \frac{(1-P(A))P(A \cap B) - P(A)(P(B) - P(A \cap B))}{P(A)P(A^c)} \\
+&= \frac{P(A \cap B)-P(A)P(A \cap B) - P(A)P(B)+P(A)P(A \cap B)}{P(A)P(A^c)} \\
+&= \frac{P(A \cap B) - P(A)P(B)}{P(A)P(A^c)} > 0
+\end{align*}
+$$
+
+因此，$P(A|B) > P(A|B^c) \implies P(B|A) > P(B|A^c)$。
+
+**(d)**
+
+在(a)中，我们假设Peter做决策根据是否遭到了盗窃来决定的，也就是说，
+Peter倾向于在遇到盗窃后决定安装报警装置。因此如果遭到了抢劫，Peter
+更倾向于安装报警装置，这也比较符合常理。
+
+但在(b)中，我们假设窃贼是在Peter安装了报警装置后才决定要不要进行
+盗窃，因此Peter没有安装报警装置的情况下，似乎被盗窃的概率较大。
+但是实际上，窃贼更可能在Peter安装报警装置之前就实施了盗窃。
+因此又回到了(a)中，Peter安装报警器是因为受到了盗窃，也就是
+(c)中论证的情况。
+
+
 # Independence and conditional independence
 
 # Monty Hall
