@@ -390,6 +390,48 @@ Peter倾向于在遇到盗窃后决定安装报警装置。因此如果遭到了
 因此又回到了(a)中，Peter安装报警器是因为受到了盗窃，也就是
 (c)中论证的情况。
 
+## Problem 15
+让我们比较这几个条件概率：$P(A \cap B|A)$，$P(A \cap B|B)$和
+$P(A \cap B|A \cup B)$。
+
+$$
+P(A \cap B | A) = \frac{P((A \cap B) \cap A)}{P(A)} = \frac{P(A \cap B)}{P(A)} \\
+P(A \cap B | B) \frac{P((A \cap B) \cap B)}{P(B)} = \frac{P(A \cap B)}{P(B)} \\
+P(A \cap B | A \cup B) = \frac{P((A \cap B) \cap (A \cup B))}{P(A \cup B)}
+= \frac{P(A \cap B)}{P(A \cup B)}
+$$
+
+分子相同，分母越小的概率越大，因此$P(A \cap B | A)$的概率大于其他两种情况。因此我们更期望看到事件$A$发生。
+
+## Problem 16
+由$P(A|B) \le P(A)$可得：
+
+$$
+\begin{align*}
+P(A|B) \le P(A) &\implies \\
+\frac{P(A \cap B)}{P(B)} \le P(A) &\implies \\
+P(A \cap B) \le P(A)P(B)
+\end{align*}
+$$
+
+然后比较$P(A|B^c)$和$P(A)$：
+
+$$
+\begin{align*}
+P(A|B^c) - P(A) &= \frac{P(A)P(B^c|A)}{P(B^c)} - P(A) \\
+&= \frac{P(A)(1-P(B|A))}{1-P(B)} - P(A) \\
+&= \frac{P(A)-P(A)P(B|A) - P(A) + P(A)P(B)}{1-P(B)} \\
+&= \frac{P(A)P(B) - P(A \cap B)}{1-P(B)}
+\end{align*}
+$$
+
+由$P(A \cap B) \le P(B)P(B)$可知，$P(A|B^c) - P(A) \ge 0$，因此
+$P(A|B^c) \ge P(A)$。
+
+直觉上看：$P(A) = P(B)P(A|B) + P(B^c)P(A|B^c)$，且$P(B)$和$P(B^c)$均小于等于1，因此如果$P(A|B)$小于等于$P(A)$，那么$P(A|B^c)$必须大于等于$P(A)$才能满足等式。
+
+这就相当于全班平均成绩为80分，已知全体男生平均分小于等于80，那么全体女生平均乘积必须大于等于80，才有可能把平均分拉回80分。
+
 
 # Independence and conditional independence
 
