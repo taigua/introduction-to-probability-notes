@@ -432,6 +432,49 @@ $P(A|B^c) \ge P(A)$。
 
 这就相当于全班平均成绩为80分，已知全体男生平均分小于等于80，那么全体女生平均乘积必须大于等于80，才有可能把平均分拉回80分。
 
+## Problem 17
+
+**(a)**
+
+$$
+\begin{align*}
+P(A^c|B^c) &= 1 - P(A|B^c) \\
+&= 1 - \frac{P(A)P(B^c|A)}{P(B^c)} \\
+&= 1 - \frac{P(A)(1 - P(B|A))}{P(B^c)} \\
+&= 1 - \frac{P(A)(1 - 1)}{P(B^c)} \quad (\because P(B|A)=1)  \\
+&= 1
+\end{align*}
+$$
+
+**(b)**
+
+设$P(A)=p$，$P(B|A)=1-\epsilon$，以及$P(B|A^c)=q$，这里$\epsilon$为任意小正数。
+
+$$
+\begin{align*}
+P(A^c|B^c) &= \frac{P(A^c)P(B^c|A^c)}{P(B^c)} \\
+&= \frac{P(A^c)P(B^c|A^c)}{P(A^c)P(B^c|A^c) + P(A)P(B^c|A)} \\
+&= \frac{(1-p)(1-q)}{(1-p)(1-q)+p(1-(1-\epsilon))} \\
+&= \frac{(1-p)(1-q)}{(1-p)(1-q)+p\epsilon}
+\end{align*}
+$$
+
+让我们假设$(1-q)=\epsilon^2$，即$P(B^c|A^c)=\epsilon^2$，则
+
+$$
+\begin{align*}
+P(A^c|B^c) &= \frac{(1-p)\epsilon^2}{(1-p)\epsilon^2 + p\epsilon} \\
+&= \frac{(1-p)\epsilon}{(1-p)\epsilon + p}
+\end{align*}
+$$
+
+因此如果$P(B|A)$趋近于1时，如果$P(B^c|A^c)$更快地趋近于0，则
+$P(A^c|B^c)$趋近于0。
+
+举个例子，假设我们从1到1000中选一个数字，事件$A$表示选中的数字位于$[1, 500]$，
+而事件$B$表示选了除$500$以外的任何数字。则$P(B|A) = \frac{P(A \cap B)}{P(A)} = \frac{0.499}{0.5} = 0.998 \approx 1$。
+此时$B^c = \{500\} \subset A$，$P(B)=0.001\neq0$，$B^c \cap A^c = \emptyset$，因此$P(B^c|A^c)$已经是0（更快地趋近于0），而$P(A^c|B^c)$同样为0。
+
 
 # Independence and conditional independence
 
