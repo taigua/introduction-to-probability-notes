@@ -475,6 +475,38 @@ $P(A^c|B^c)$趋近于0。
 而事件$B$表示选了除$500$以外的任何数字。则$P(B|A) = \frac{P(A \cap B)}{P(A)} = \frac{0.499}{0.5} = 0.998 \approx 1$。
 此时$B^c = \{500\} \subset A$，$P(B)=0.001\neq0$，$B^c \cap A^c = \emptyset$，因此$P(B^c|A^c)$已经是0（更快地趋近于0），而$P(A^c|B^c)$同样为0。
 
+## Problem 18
+
+$$
+\begin{align*}
+P(A|B) &= \frac{P(A)P(B|A) + P(A^c)P(B|A^c)}{P(B)} \text{ 
+and } P(A) = 1 \\
+\Rightarrow P(A|B) &= \frac{P(B|A)}{P(B)} \\
+&= \frac{P(B)}{P(B)} \\
+&= 1
+\end{align*}
+$$
+
+## Problem 19
+
+福尔摩斯这句话在概率论中的解释是：
+
+假设有$n$个互不影响的事件$H_1, ..., H_n$可能导致事件$A$发生，现在事件$A$发生了，而我们排除了$H_1, ..., H_n$，
+即$P(H_1|A) = ... = P(H_{n-1}|A)=0$，则哪怕$P(H_n)$本身非常小，$P(H_n|A)=1$。
+
+也就是说：如果证据确凿地排除了所有可能的可能性，那么极低的先验概率并不妨碍一个假设的后验概率为1。
+
+用公式表达：
+
+$$
+\begin{align*}
+P(H_n|B) &= \frac{P(H_n)P(B|H_n)}{P(B)} \\
+&= \frac{P(H_n)P(B|H_n)}{\sum_{i=1}^n(P(H_i)P(B|H_i))} \\
+&= \frac{P(H_n)P(B|H_n)}{P(H_n)P(B|H_n)} \\
+&= 1
+\end{align*}
+$$
+
 
 # Independence and conditional independence
 
