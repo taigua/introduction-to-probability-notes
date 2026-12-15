@@ -545,6 +545,34 @@ P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
 \end{align*}
 $$
 
+## Problem 21
+**(a)**
+
+设事件$A$表示至少两次是正面朝上，事件$B$表示三次都是正面朝上，事件$C$表示只有两次正面朝上。
+
+$$
+\begin{align*}
+P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
+&= \frac{P(B)P(A|B)}{P(B)P(A|B) + P(C)P(A|C)} \\
+&= \frac{P(B) \cdot 1}{P(B) \cdot 1 + P(C) \cdot 1} \\
+&= \frac{\frac{1}{2^3}}{\frac{1}{2^3}+\frac{\binom{3}{2}}{2^3}} \\
+&= \frac{1}{4}
+\end{align*}
+$$
+
+**(b)**
+设事件$A$表示至少随机抽两张纸条都是正面朝上，事件$B$表示三次投掷都是正面朝上，事件$C$表示只有两次正面朝上。
+
+$$
+\begin{align*}
+P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
+&= \frac{P(B)P(A|B)}{P(B)P(A|B) + P(C)P(A|C)} \\
+&= \frac{P(B) \cdot 1}{P(B) \cdot 1 + P(C) \cdot \frac{1}{\binom{3}{2}}} \\
+&= \frac{\frac{1}{2^3}}{\frac{1}{2^3} + \frac{\binom{3}{2}}{2^3} \cdot \frac{1}{\binom{3}{2}}} \\
+&= \frac{1}{2}
+\end{align*}
+$$
+
 # Independence and conditional independence
 
 # Monty Hall
