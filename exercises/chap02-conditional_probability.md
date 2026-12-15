@@ -479,11 +479,12 @@ $P(A^c|B^c)$趋近于0。
 
 $$
 \begin{align*}
-P(A|B) &= \frac{P(A)P(B|A) + P(A^c)P(B|A^c)}{P(B)} \text{ 
-and } P(A) = 1 \\
-\Rightarrow P(A|B) &= \frac{P(B|A)}{P(B)} \\
-&= \frac{P(B)}{P(B)} \\
-&= 1
+P(A|B) &= \frac{P(A \cap B)}{P(B)} \\
+&= \frac{P(A \cap B)}{P((B \cap A) \cup(B \cap A^c)) } \\
+&= \frac{P(A \cap B)}{P(B \cap A) + P(B \cap A^c)} \\
+
+\text{and } P(A) &= 1 \Rightarrow P(A^c) = 0 \Rightarrow P(B \cap A^c) = 0, \text{so} \\
+P(A|B) &= \frac{P(A \cap B)}{P(B \cap A)} = 1
 \end{align*}
 $$
 
@@ -507,6 +508,42 @@ P(H_n|B) &= \frac{P(H_n)P(B|H_n)}{P(B)} \\
 \end{align*}
 $$
 
+## Problem 20
+**(a)**
+
+设事件$A$表示第一张牌是Q，事件$B$表示两张牌都是Q。根据已知条件，$P(A) = \frac{2}{4}=\frac{1}{2}$。
+
+$$
+\begin{align*}
+P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
+&= \frac{\frac{1}{\binom{4}{2}} \cdot 1}{\frac{1}{2}} \\
+&= \frac{1}{3}
+\end{align*}
+$$
+
+**(b)**
+
+设事件$A$表示至少一张牌是Q，事件$B$表示两张牌都是Q。根据已知条件，$P(A) = 1 - P(A^c) = 1 - \frac{1}{\binom{4}{2}}=\frac{5}{6}$。
+
+$$
+\begin{align*}
+P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
+&= \frac{\frac{1}{\binom{4}{2}} \cdot 1}{\frac{5}{6}} \\
+&= \frac{1}{5}
+\end{align*}
+$$
+
+**(c)**
+
+设事件$A$表示其中一张牌是红桃Q，事件$B$表示两张牌都是Q。根据已知条件，$P(A) = 1 - P(A^c) = 1 - \frac{\binom{3}{2}}{\binom{4}{2}}=\frac{1}{2}$。
+
+$$
+\begin{align*}
+P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
+&= \frac{\frac{1}{\binom{4}{2}} \cdot 1}{\frac{1}{2}} \\
+&= \frac{1}{3}
+\end{align*}
+$$
 
 # Independence and conditional independence
 
