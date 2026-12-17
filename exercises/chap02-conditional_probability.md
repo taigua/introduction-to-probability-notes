@@ -605,6 +605,22 @@ P(B|A) &= \frac{P(B)P(A|B)}{P(A)} \\
 \end{align*}
 $$
 
+## Problem 22
+
+设事件$A$表示取出的弹球是绿色的，事件$B$表示剩下的弹球也是绿色的，事件$C$表示取出的原有的弹球（$P(C) = P(C^c) = \frac{1}{2}$），事件$D$表示两个球都是绿色的（$P(D)=\frac{1}{2}$）。
+
+$$
+\begin{align*}
+P(B|A) &= \frac{P(A \cap B)}{P(A)} \\
+&= \frac{P(D)}{P(A)} \\
+&= \frac{P(D)}{P(C)P(A|C) + P(C^c)P(A|C^c)} \\
+&= \frac{\frac{1}{2}}
+        {\frac{1}{2} \cdot \frac{1}{2} + \frac{1}{2} \cdot 1} \\
+&= \frac{2}{3}
+\end{align*}
+$$
+
+
 # Independence and conditional independence
 
 # Monty Hall
