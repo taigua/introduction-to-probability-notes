@@ -679,6 +679,88 @@ P(D|C) &= P(A|C)P(D|C,A) + P(B|C)P(D|C,B) \\
 \end{align*}
 $$
 
+## Problem 26
+**(a)**
+
+$$
+\begin{align*}
+P(L|M_1) &= \frac{P(L)P(M_1|L)}{P(M_1)} \\
+&= \frac{P(L)P(M_1|L)}{P(L)P(M_1|L) + P(L^c)P(M_1|L^c)} \\
+&= \frac{0.1*0.9}{0.1*0.9 + 0.9*0.1} \\
+&= \frac{1}{2}
+\end{align*}
+$$
+
+**(b)**
+
+$$
+\begin{align*}
+P(L|M_1,M_2) &= \frac{P(L)P(M_1,M_2|L)}{P(M_1,M_2)} \\
+&= \frac{P(L)P(M_1,M_2|L)}{P(L)P(M_1,M_2|L) + P(L^c)P(M_1,M_2|L^c)} \\
+&= \frac{0.1*0.9^2}{0.1*0.9^2 + 0.9*0.1^2} \\
+&= \frac{9}{10}
+\end{align*}
+$$
+
+**(c)**
+
+是的，它们相同，因为贝叶斯规则是一致的。在给定各种证据的情况下，某一事件发生的概率并不取决于这些证据被纳入更新后概率的顺序。
+
+## Problem 27
+设事件$G$表示该嫌疑人有罪，事件$T$表示犯罪现场发现罪犯血型分别是1和2。
+
+$$
+\begin{align*}
+P(G|T) &= \frac{P(G)P(T|G)}{P(T)} \\
+&= \frac{P(G)P(T|G)}{P(G)P(T|G) + P(G^c)P(T|G^c)} \\
+&= \frac{pp_2}{pp_2 + (1-p)2p_1p_2} \\
+&= \frac{p_2}{p + 2p_1(1-p)}
+\end{align*}
+$$
+
+$P(G|T)$要想大于$P(G)$，则$p_1 > \frac{1}{2}$。这也就意味着，如果某个血型在人群中越稀少，则其出现在犯罪现场将会提升对应嫌疑人的有罪概率。
+
+## Problem 28
+**(a)**
+
+设事件$D$表示Fred患病，事件$T$表示测试呈阳性。
+
+$$
+\text{odds}(D) = \frac{P(D|T)}{P(D^c|T)} = \frac{P(D)P(T|D)}{P(D^c)P(T|D^c)}
+$$
+
+**(b)**
+
+假设总体由10000人组成，其中只有1%患有该疾病。因此，有100人患病，9900人未患病。
+假设该检测的灵敏度和特异度均为95%。那么，在100名患者中，95人检测结果为阳性，
+5人检测结果为阴性；在9900名未患病者中，9405人检测结果为阴性，495人检测结果为阳性。
+
+因此，$P(D|T) = \frac{95}{95 + 495}$。
+
+我们可以看到为什么特异度比灵敏度更重要。由于该病罕见，大多数人并未患病。而特异度是以未患病人群所占比例来衡量的，因此特异度的微小变化，对应的人数变化会远大于灵敏度变化所对应的人数变化。
+
+## Problem 29
+设事件$G_i$表示第$i$个孩子为女孩，事件$C_i$表示第$i$个孩子具有C特征。
+
+$$
+\begin{align*}
+P(G_1 \cap G_2|(G_1 \cap C_1) \cup (G_2 \cap C_2))
+&= \frac{P((G_1 \cap G_2) \cap ((G_1 \cap C_1) \cup (G_2 \cap C_2)))}
+       {P((G_1 \cap C_1) \cup (G_2 \cap C_2))} \\
+&= \frac{P(((G_1 \cap G_2) \cap (G_1 \cap C_1)) \cup ((G_1 \cap G_2) \cap (G_2 \cap C_2)))}
+        {P(G_1 \cap C_1) + P(G_2 \cap C_2) - P(G_1 \cap C_1 \cap G_2 \cap C_2)} \\
+&= \frac{P((G_1 \cap G_2 \cap C_1) \cup (G_1 \cap G_2 \cap C_2))}
+        {P(G_1)P(C_1) +P(G_2)P(C_2) - P(G_1)P(C_1)P(G_2)P(C_2)} \\
+&= \frac{P(G_1)P(G_2)P(C_1) + P(G_1)P(G_2)P(C_2) - P(G_1)P(C_1)P(G_2)P(C_2)}
+        {P(G_1)P(C_1) +P(G_2)P(C_2) - P(G_1)P(C_1)P(G_2)P(C_2)} \\
+&= \frac{0.5*0.5*p + 0.5*0.5*p - 0.5*0.5*p*p}{0.5p + 0.5p - 0.5*0.5*p*p} \\
+&= \frac{0.5p - 0.25p^2}{p - 0.25p^2} \\
+&= \frac{2p - p^2}{4p - p^2} \\
+&= \frac{2-p}{4-p}
+\end{align*}
+$$
+
+
 # Independence and conditional independence
 
 # Monty Hall
