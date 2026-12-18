@@ -763,6 +763,24 @@ $$
 
 # Independence and conditional independence
 
+## Problem 30
+**(a)**
+
+它们之间不相互独立。A、B和C的按年龄排列可能有六种顺序：
+ABC、ACB、BAC、BCA、CAB和CBA，此时A比C大的概率为$\frac{3}{6}=\frac{1}{2}$。
+而我们已知A比B大，则样本空间变为：ABC、ACB、CAB，此时A比C大的概率为$\frac{2}{3}$。
+因此知道A比B大提升了A比C大的概率。
+
+**(b)**
+
+$$
+P(A>B|A>C) = \frac{P(A>B, A>C)}{P(A>C)} = \frac{1/3}{1/2} = \frac{2}{3}
+$$
+
+## Problem 31
+设$A$为该事件，则$P(A \cap A)=P(A)P(A) \Rightarrow P(A)=P(A)^2$，此时$P(A)=0/1$。
+即$A$为不可能事件或必然事件时，$A$独立于自身。
+
 # Monty Hall
 
 # First-step analysis and gambler's ruin
