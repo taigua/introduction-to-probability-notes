@@ -781,6 +781,38 @@ $$
 设$A$为该事件，则$P(A \cap A)=P(A)P(A) \Rightarrow P(A)=P(A)^2$，此时$P(A)=0/1$。
 即$A$为不可能事件或必然事件时，$A$独立于自身。
 
+## Problem 32
+**(a)**
+
+$P(A>B)=P(A=4)=\frac{4}{6}=\frac{2}{3}$。
+
+$P(B>C)=P(C=2)=\frac{4}{6}=\frac{2}{3}$。
+
+$$
+\begin{align*}
+P(C>D) &= P((C=6 \cap D) \cup (C=2 \cap D=1)) \\
+&= P(C=6)P(D) + P(C=2)P(D=1) \\
+&= \frac{2}{6} \cdot 1 + \frac{4}{6} \cdot \frac{3}{6} \\
+&= \frac{2}{3}
+\end{align*}
+$$
+
+$$
+\begin{align*}
+P(D>A) &= P((D=5 \cap A) \cup (D=1 \cap A=0)) \\
+&= P(D=5)P(A) + P(D=1)P(A=0) \\
+&= \frac{3}{6} \cdot 1 + \frac{3}{6} \cdot \frac{2}{6} \\
+&= \frac{2}{3}
+\end{align*}
+$$
+
+**(b)**
+
+$A>B$独立于$B>C$，因为$A>B$意味着$A=4$，没有提供任何关于$B>C$的信息。
+
+$B>C$不独立于$C>D$，因为$B>C$意味着$C=2$，为$C>D$提供了信息。
+$P(B>C \cap C>D)=P(B>C)P(C>D|B>C)=\frac{4}{6} \cdot \frac{3}{6} = \frac{1}{3} \neq P(B>C) \cdot P(C>D)$。
+
 # Monty Hall
 
 # First-step analysis and gambler's ruin
