@@ -813,6 +813,72 @@ $A>B$独立于$B>C$，因为$A>B$意味着$A=4$，没有提供任何关于$B>C$�
 $B>C$不独立于$C>D$，因为$B>C$意味着$C=2$，为$C>D$提供了信息。
 $P(B>C \cap C>D)=P(B>C)P(C>D|B>C)=\frac{4}{6} \cdot \frac{3}{6} = \frac{1}{3} \neq P(B>C) \cdot P(C>D)$。
 
+## Problem 33
+对于C中的每个人，按照是不是Alice/Bob的朋友，可以分为四种模式：
+$(0, 0), (1, 0), (0, 1), (1, 1)$，每种概率都是$\frac{1}{4}$。
+
+**(a)**
+
+$P(A=D)=(\frac{1}{2})^{|D|} \cdot (\frac{1}{2})^{100 - |D|} = (\frac{1}{2})^{100}$
+
+**(b)**
+
+$A \subseteq B$意味着对于$C$中的每个人，不存在$(1, 0)$（是Alice的朋友但不是Bob的朋友）这种模式，因此：
+$P(A \subseteq B)=(\frac{3}{4})^{100}$。
+
+**(c)**
+
+$A \cup B=C$意味着，对于$C$中的每个人，一定是$A$或/且$B$的朋友，既不能再$(0, 0)$这种模式，因此：
+$P(A \cup B=C)=(\frac{3}{4})^{100}$。
+
+## Problem 34
+
+**(a)**
+
+已知事件$A$发生会提升$G^c$的后验概率，从而提升$B$的概率，因此事件$A$和$B$不独立。
+
+我们也可以计算一下：
+
+$$
+\begin{align*}
+P(A) &= P(G)P(A|G) + P(G^c)P(A|G^c) \\
+&= gp_1 + (1-g)p_2 \\
+
+P(B) &= P(G)P(B|G) + P(G^c)P(B|G^c) \\
+&= gp_1 + (1-g)p_2 \\
+P(G|A) &= \frac{P(G)P(A|G)}{P(A)} \\
+&= \frac{gp_1}{gp_1 + (1-g)p_2} \\
+
+P(AB) &= P(G)P(AB|G) + P(G^c)P(AB|G^c) \\
+&= P(G)P(A|G)P(B|A,G) + P(G^c)P(A|G^c)P(B|A,G^c) \\
+&= gp_1^2 + (1-g)p_2^2 \\
+&\neq P(A)P(B) \quad (0 < g < 1)
+\end{align*}
+$$
+
+**(b)**
+
+$$
+\begin{align*}
+\text{odds}(G|A^c) &= \frac{P(G)P(A^c|G)}{P(G^c)P(A^c|G^c)} \\
+&= \frac{g(1-p_1)}{(1-g)(1-p_2)}
+\\
+P(G|A^c) &= \frac{\frac{g(1-p_1)}{(1-g)(1-p_2)}}{1+\frac{g(1-p_1)}{(1-g)(1-p_2)}} \\
+&= \frac{g(1-p_1)}{g(1-p_1) + (1-g)(1-p_2)}
+\end{align*}
+$$
+
+**(c)**
+
+$$
+\begin{align*}
+P(B|A^c) &= P(G|A^c)P(B|G,A^c) + P(G^c|A^c)P(B|G^c,A^c) \\
+&= \frac{g(1-p_1)}{g(1-p_1) + (1-g)(1-p_2)} \cdot p_1 +
+   (1-\frac{g(1-p_1)}{g(1-p_1) + (1-g)(1-p_2)}) \cdot p_2
+\end{align*}
+$$
+
+
 # Monty Hall
 
 # First-step analysis and gambler's ruin
