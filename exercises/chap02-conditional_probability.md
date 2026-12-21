@@ -846,8 +846,6 @@ P(A) &= P(G)P(A|G) + P(G^c)P(A|G^c) \\
 
 P(B) &= P(G)P(B|G) + P(G^c)P(B|G^c) \\
 &= gp_1 + (1-g)p_2 \\
-P(G|A) &= \frac{P(G)P(A|G)}{P(A)} \\
-&= \frac{gp_1}{gp_1 + (1-g)p_2} \\
 
 P(AB) &= P(G)P(AB|G) + P(G^c)P(AB|G^c) \\
 &= P(G)P(A|G)P(B|A,G) + P(G^c)P(A|G^c)P(B|A,G^c) \\
