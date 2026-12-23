@@ -1089,6 +1089,33 @@ P(W|O_3) &= P(C_2|O_3) \\
 \end{align*}
 $$
 
+## Problem 41
+设事件$W$表示参赛者赢得汽车，事件$C_i$表示汽车在第$i$扇门后面（$i=1,2,3$），
+事件$E$表示Monty Hall打开了第$2$扇门且门后是山羊，事件$H$表示Monty Hall掷硬币正面朝上。
+
+$$
+\begin{align*}
+P(E|C_1) &= P(H|C_1)P(E|H,C_1) + P(H^c|C_1)P(E|H,C_1) \\
+&= p \cdot \frac{1}{2} + (1-p) \cdot \frac{1}{2} \\
+&= \frac{1}{2} \\
+
+P(E|C_2) &= P(H|C_2)P(E|H,C_2) + P(H^c|C_2)P(E|H^c,C_2) \\
+&= p \cdot 0 + (1-p) \cdot 0 \\
+&= 0 \\
+
+P(E|C_3) &= P(H|C_3)P(E|H,C_3) + P(H^c|C_3)P(E|H^c,C_3) \\
+&= p \cdot 1 + (1-p) \cdot \frac{1}{2} \\
+&= \frac{1+p}{2} \\
+
+P(W) &= P(C_3|E) \\
+&= \frac{P(C_3)P(E|C_3)}{P(E)} \\
+&= \frac{P(C_3)P(E|C_3)}
+   {P(C_1)P(E|C_1) + P(C_2)P(E|C_2) + P(C_3)P(E|C_3)} \\
+&= \frac{1/3 \cdot (1+p)/2}{1/3 \cdot 1/2 + 1/3 \cdot 0 + 1/3 \cdot (1+p)2} \\
+&= \frac{1+p}{2+p}
+\end{align*}
+$$
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
