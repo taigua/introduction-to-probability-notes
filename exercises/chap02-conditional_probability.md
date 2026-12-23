@@ -1023,6 +1023,72 @@ $$
 
 # Monty Hall
 
+## Problem 39
+**(a)**
+
+设事件$C_i$表示车在第$i$扇门后面（$i \in [1, 7]$），由题设可知$P(C_i)=1/7$，
+为方便讨论，假设我们选了第1扇门，根据对称性可知：
+
+- 如果不换门，则我们选中车的概率为：$P(C_1)=\frac{1}{7}$。
+- 此时Monty Hall打开了三扇有山羊的门，车在剩下三扇门中的概率为：
+  $P(C_i \cup C_j \cup C_k)=P(C_1)P(C_i \cup C_j \cup C_k|C_1) + 
+   P(C_1^c)P(C_i \cup C_j \cup C_k|C_1^c)=\frac{1}{7} \cdot 0 +
+   \frac{6}{7} \cdot 1 = \frac{6}{7}$。
+- 假设我们换门，那么选中车的概率为：$\frac{1}{3} \cdot \frac{6}{7} = \frac{2}{7} > \frac{1}{7}$。
+- 因此应该换门。
+
+**(b)**
+
+不换门选中车的概率为$\frac{1}{n}$。
+
+换门选中车的概率为:
+$
+\frac{1}{n-m-1} \cdot \frac{n-1}{n} = \frac{n-1}{n(n-m-1)}
+$
+
+而$\frac{(n-1)/(n-m-1)}{1/n} = \frac{n-1}{n-m-1} > 1$，因此换门始终是一个更好的策略。
+
+## Problem 40
+设事件$W$表示我们赢得了车，事件$C_i$表示车在第$i$扇门后面（$i=1,2,3$），事件$O_j$表示Monty Hall打开了第$j$扇门（$j=2,3$）。
+
+**(a)**
+
+$$
+\begin{align*}
+P(W) &= P(C_1)P(W|C_1) + P(C_2)P(W|C_2) + P(C_3)P(W|C_3) \\
+&= \frac{1}{3} \cdot 0 + \frac{1}{3} \cdot 1 + \frac{1}{3} \cdot 1 \\
+&= \frac{2}{3}
+\end{align*}
+$$
+
+**(b)**
+
+$$
+\begin{align*}
+P(W|O_2) &= P(C_3|O_2) \\
+&= \frac{P(C_3)P(O_2|C_3)}{P(O_2)} \\
+&= \frac{P(C_3)P(O_2|C_3)}
+   {P(C_1)P(O_2|C_1) + P(C_2)P(O_2|C_2) + P(C_3)P(O_2|C_3)} \\
+&= \frac{1/3 \cdot 1}
+   {1/3 \cdot p + 1/3 \cdot 0 + 1/3 \cdot 1} \\
+&= \frac{1}{1+p}
+\end{align*}
+$$
+
+**(c)**
+
+$$
+\begin{align*}
+P(W|O_3) &= P(C_2|O_3) \\
+&= \frac{P(C_2)P(O_3|C_2)}{P(O_3)} \\
+&= \frac{P(C_2)P(O_3|C_2)}
+   {P(C_1)P(O_3|C_1) + P(C_2)P(O_3|C_2) + P(C_3)P(O_3|C_3)} \\
+&= \frac{1/3 \cdot 1}
+   {1/3 \cdot (1-p) + 1/3 \cdot 1 + 1/3 \cdot 0} \\
+&= \frac{1}{2-p}
+\end{align*}
+$$
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
