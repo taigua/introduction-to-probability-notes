@@ -1116,6 +1116,58 @@ P(W) &= P(C_3|E) \\
 \end{align*}
 $$
 
+## Problem 42
+设事件$W$表示参赛者赢得了汽车，事件$C_i$表示第$i$扇门后面汽车，事件
+$O_i$表示Monty Hall打开了第$i$扇是山羊的门（$i=1,2,3$）。事件$N$表示
+Monty Hall没有任何行动。
+
+**(a)**
+
+$$
+\begin{align*}
+P(W|C_1) &= P(O_2|C_1)P(W|O_2,C_1) + P(O_3|C_1)P(W|O_3,C_1) \\
+&= \frac{1}{2} \cdot 0 + \frac{1}{2} \cdot 0 \\
+&= 0 \\
+
+P(W|C_2) &= P(O_3|C_2)P(W|O_3,C_2) + P(N|C_2)P(W|N,C_2) \\
+&= p \cdot 1 + (1-p) \cdot 0 \\
+&= p \\
+
+P(W|C_3) &= P(O_2|C_3)P(W|O_2, C_3) + P(N|C_3)P(W|N,C_3) \\
+&= p \cdot 1 + (1-p) \cdot 0 \\
+&= p \\
+
+P(W) &= P(C_1)P(W|C_1) + P(C_2)P(W|C_2) + P(C_3)P(W|C_3) \\
+&= \frac{1}{3} \cdot 0 + \frac{1}{3} \cdot p + \frac{1}{3} \cdot p \\
+&= \frac{2}{3}p
+\end{align*}
+$$
+
+如果$p$等于0，意味着参赛者永远输。因为如果参赛者一开始选择的门后有汽车，Monty
+Hall就会随机打开一个有山羊的门，而按照策略，参赛者会重选另一个有山羊的门；
+如果参赛者一开始选择的门后是山羊，那么Monty Hall什么也不做，参赛者不会重选，
+因此永远赢不了汽车。
+
+如果$p$等于$1$，问题就变成了原始版本的Monty Hall，因此总是重选获胜的概率是$\frac{2}{3}$。
+
+**(b)**
+
+设事件$E$表示Monty Hall打开了第$2$扇门，揭示是山羊。
+
+$$
+\begin{align*}
+P(E|C_1) &= \frac{1}{2} \\
+P(E|C_2) &= 0 \\
+P(E|C_3) &= p \\
+
+P(W|E) &= P(C_3|E) \\
+&= \frac{P(C_3)P(E|C_3)}{P(E)} \\
+&= \frac{P(C_3)P(E|C_3)}{P(C_1)P(E|C_1) + P(C_2)P(E|C_2) + P(C_3)P(E|C_3)} \\
+&= \frac{1/3 \cdot p}{1/3 \cdot 1/2 + 1/3 \cdot 0 + 1/3 \cdot p} \\
+&= \frac{2p}{1 + 2p}
+\end{align*}
+$$
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
