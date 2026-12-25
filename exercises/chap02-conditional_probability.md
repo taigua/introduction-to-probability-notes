@@ -1168,6 +1168,47 @@ P(W|E) &= P(C_3|E) \\
 \end{align*}
 $$
 
+## Problem 43
+
+设事件$C_i$表示第$i$扇门后面是汽车，事件$T_i$表示第$i$扇门后面是计算机，
+事件$G_i$表示第$i$扇门后面是山羊，事件$O_i$表示Monty Hall打开了第$i$扇门
+（$i=1,2,3$），事件$W$表示参赛者赢得了汽车。
+
+**(a)**
+
+根据对称性，假设参赛者一开始选择了第$1$扇门，Monty Hall打开了第$2$扇门。
+
+$$
+\begin{align*}
+P(W|O_2,G_2) &= P(C_3|O_2,G_2) \\
+&= \frac{P(C_3|G_2)P(O_2|C_3,G_2)}{P(O_2|G_2)} \\
+&= \frac{\frac{1}{2} \cdot 1} {1} \\
+&= \frac{1}{2}
+\end{align*}
+$$
+
+因此参赛者应该重新选门，且赢得汽车的概率为$\frac{1}{2}$。
+
+**(b)**
+
+根据对称性，假设参赛者一开始选择了第$1$扇门，Monty Hall打开了第$2$扇门。
+
+$$
+\begin{align*}
+P(W|O_2,T_2) &= P(C_3|O_2,T_2) \\
+&= \frac{P(C_3|T_2)P(O_2|C_3,T_2)}{P(O_2|T_2)} \\
+&= \frac{P(C_3|T_2)P(O_2|C_3,T_2)}
+   {P(C_3|T_2)P(O_2|C_3,T_2) + P(G_3|T_2)P(O_2|G_3,T_2)} \\
+&= \frac{\frac{1}{2} \cdot p}{\frac{1}{2} + \cdot p + \frac{1}{2} \cdot q} \\
+&= \frac{p}{p + q} \\
+&= \frac{p}{p + 1-p} \\
+&= p
+\end{align*}
+$$
+
+因此，如果$p > \frac{1}{3}$，则参赛者应该重新选门，且赢得汽车的概率为$p$。
+
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
