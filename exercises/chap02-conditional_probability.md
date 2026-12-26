@@ -1208,6 +1208,73 @@ $$
 
 因此，如果$p > \frac{1}{3}$，则参赛者应该重新选门，且赢得汽车的概率为$p$。
 
+## Problem 44
+设事件$C_i$表示第$i$扇门后面是汽车，事件$G_i$表示第$i$扇门后面氏山羊，
+事件$O_i$表示Monty Hall打开了第$i$扇门（$i=1,2,3$）。
+
+**(a)**
+
+$$
+\begin{align*}
+P(C_3|O_2, G_2) &= \frac{P(C_3|G_2)P(O_2|C_3,G_2)}{P(O_2|G_2)} \\
+&= \frac{P(C_3|G_2)P(O_2|C_3,G_2)}
+   {P(G_1|G_2)P(O_2|G_1,G_2) + P(G_3|G_2)P(O_2|G_3,G_2)} \\
+&= \frac{\frac{p_3}{p_1+p_3} \cdot \frac{1}{2}}
+   {\frac{p_3}{p_1+p_3} \cdot \frac{1}{2} + \frac{p_1}{p_1+p_3} \cdot 1} \\
+&= \frac{p_3}{2p_1 + p_3}
+\end{align*}
+$$
+
+而$P(C_1|O_2,G_2) = 1 - P(C_3|O_2,G_2) = \frac{2p_1}{2p_1+p_3}$，
+因此如果$p_1 > \frac{p_3}{2}$，则参赛者应该重新选择第$1$扇门。
+
+**(b)**
+
+$$
+\begin{align*}
+P(C_3|O_2,G_2) &= \frac{P(C_3|G_2)P(O_2|C_3,G_2)}{P(O_2|G_2)} \\
+&= \frac{P(C_3|G_2)P(O_2|C_3,G_2)}
+   {P(G_1|G_2)P(O_2|G_1,G_2) + P(G_3|G_2)P(O_2|G_3,G_2)} \\
+&= \frac{\frac{p_3}{p_1+p_3} \cdot \frac{1}{2}}
+   {\frac{p_3}{p_1+p_3} \cdot \frac{1}{2} + \frac{p_1}{p_1+p_3} \cdot \frac{1}{2}} \\
+&= \frac{p_3}{p_1+p_3}
+\end{align*}
+$$
+
+而$P(C_1|O_2,G_2) = 1 - P(C_3|O_2,G_2) = \frac{p_1}{p_1+p_3}$，
+由题设可知$p_1 < p_3$，因此参赛者不应该重新选择门。
+
+**(c)**
+
+$$
+\begin{align*}
+P(C_1|O_2, G_2) &= \frac{P(C_1|G_2)P(O_2|C_1,G_2)}{P(O_2|G_2)} \\
+&= \frac{P(C_1|G_2)P(O_2|C_1,G_2)}
+   {P(G_1|G_2)P(O_2|G_1,G_2) + P(G_3|G_2)P(O_2|G_3,G_2)} \\
+&= \frac{\frac{p_1}{p_1+p_3} \cdot \frac{1}{2}}
+   {\frac{p_3}{p_1+p_3} \cdot 1 + \frac{p_1}{p_1+p_3} \cdot \frac{1}{2}} \\
+&= \frac{p_1}{p_1 + 2p_3}
+\end{align*}
+$$
+
+而$P(C_3|O_2,G_2) = 1 - P(C_1|O_2,G_2) = \frac{2p_3}{2p_1+p_3}$，
+始终大于$P(C_1|O_2,G_2)$，因此参赛者应该重新选择门$3$。
+
+**(d)**
+
+$$
+\begin{align*}
+P(C_1|O_2, G_2) &= \frac{P(C_1|G_2)P(O_2|C_1,G_2)}{P(O_2|G_2)} \\
+&= \frac{P(C_1|G_2)P(O_2|C_1,G_2)}
+   {P(G_1|G_2)P(O_2|G_1,G_2) + P(G_3|G_2)P(O_2|G_3,G_2)} \\
+&= \frac{\frac{p_1}{p_1+p_3} \cdot \frac{1}{2}}
+   {\frac{p_3}{p_1+p_3} \cdot \frac{1}{2} + \frac{p_1}{p_1+p_3} \cdot \frac{1}{2}} \\
+&= \frac{p_1}{p_1 + p_3}
+\end{align*}
+$$
+
+而$P(C_3|O_2,G_2) = 1 - P(C_3|O_2,G_2) = \frac{p_3}{p_1+p_3}$，
+由题设可知$p_3 > p_1$，因此参赛者应该重新选择门$3$。
 
 # First-step analysis and gambler's ruin
 
