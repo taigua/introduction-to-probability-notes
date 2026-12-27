@@ -1276,6 +1276,39 @@ $$
 而$P(C_3|O_2,G_2) = 1 - P(C_3|O_2,G_2) = \frac{p_3}{p_1+p_3}$，
 由题设可知$p_3 > p_1$，因此参赛者应该重新选择门$3$。
 
+## Problem 45
+设事件$C_i$表示第$i$扇门后面是汽车，则事件$C_i^c$表示第$i$扇门后是山羊，
+事件$O_i$表示Monty Hall打开了第$i$扇门（$i=1,2,3$），事件$W$表示参赛者赢得了汽车。
+
+**(a)**
+
+$$
+\begin{align*}
+P(W) &= P(C_2,C_3)P(W|C_2,C_3) +
+        P(C_2,C_3^c)P(W|C_2,C_3^c) +
+        P(C_2^c,C_3)P(W|C_2^c,C_3) +
+        P(C_2^c,C_3^c)P(W|C_2^c,C_3^c) \\
+&= p^2 \cdot 1 + pq \cdot 1 + pq \cdot 1 + q^2 \cdot 0 \\
+&= p^2 + 2pq \\
+&= 2p - p^2
+\end{align*}
+$$
+
+**(b)**
+
+$$
+\begin{align*}
+P(W|O_2,C_2^c) &= P(C_3|O_2,C_2^c) \\
+&= \frac{P(C_3|C_2^c)P(O_2|C_3,C_2^c)}{P(O_2|C_2^c)} \\
+&= \frac{P(C_3|C_2^c)P(O_2|C_3,C_2^c)}
+   {P(C_3|C_2^c)P(O_2|C_3,C_2^c) + P(C_3^c|C_2^c)P(O_2|C_3^c,C_2^c)} \\
+&= \frac{p \cdot 1}{p \cdot 1 + q \cdot \frac{1}{2}} \\
+&= \frac{2p}{2p + q} \\
+&= \frac{2p}{2p + 1 -p} \\
+&= \frac{2p}{1+p}
+\end{align*}
+$$
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
