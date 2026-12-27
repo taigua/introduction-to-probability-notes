@@ -1309,6 +1309,62 @@ P(W|O_2,C_2^c) &= P(C_3|O_2,C_2^c) \\
 \end{align*}
 $$
 
+## Problem 46
+设事件$C_i,B_i,A_i,G_i,L_i,I_i$分别表示第$i$扇门后面是汽车、书籍、苹果、
+山羊、最不受欢迎奖品和比较受欢迎奖品，事件$O_i$表示Monty Hall打开了第$i$扇门，
+事件$D_i$表示参赛者重选了第$i$扇门（$i \in [1,4]$），事件$W$表示参赛者赢得了汽车。
+
+**(a)**
+
+根据对称性原理可知：$P(C_i) = \frac{1}{4}$，$P(W|C_2)=P(W|C_3)=P(W|C_4)$，
+$P(O_3|C_2) = P(O_4|C_2)$。
+
+$$
+\begin{align*}
+P(O_3|C_2) &= P(L_3|C_2)P(O_3|L_3,C_2) + P(I_3|C_2) + P(O_3|I_3,C_2) \\
+&= \frac{1}{2}p + \frac{1}{2}(1-p) \\
+&= \frac{1}{2} \\
+
+P(W|C_2) &= P(D_2|C_2) \\
+&= P(O_3|C_2)P(D_2|O_3,C_2) + P(O_4|C_2)P(D_2|O_4,C_2) \\
+&= \frac{1}{2} \cdot \frac{1}{2} + \frac{1}{2} \cdot {1}{2} \\
+&= \frac{1}{2}
+
+\\
+P(W) &= P(C_1)P(W|C_1) + P(C_2)P(W|C_2) + P(C_3)P(W|C_3) + P(C_4)P(W|C_4) \\xs
+&= \frac{1}{4} \cdot 0 + 3 \cdot \frac{1}{4} \cdot \frac{1}{2} \\
+&= \frac{3}{8}
+\end{align*}
+$$
+
+**(b)**
+
+设事件$R$表示Monty Hall打开一扇门，门后是苹果。
+
+$$
+\begin{align*}
+P(R)&=P(C_1)P(R|C_1)+P(B_1)P(R|B_1)+P(A_1)P(R|A_1)+P(G_1)P(R|G_1) \\
+&= \frac{1}{4} \cdot (1-p) + \frac{1}{4} \cdot (1-p) +
+   \frac{1}{4} \cdot 0 + \frac{1}{4} \cdot p \\
+&= \frac{2-p}{4}
+\end{align*}
+$$
+
+**(c)**
+
+$$
+\begin{align*}
+P(W|R) &= \frac{P(W \cap R)}{P(R)} \\
+&= \frac{P(B_1)P(W \cap R|B_1) + P(G_1)P(W \cap R|G_1)}{P(R)} \\
+&= \frac{\frac{1}{4} \cdot \frac{1}{2} \cdot (1-p) +
+         \frac{1}{4} \cdot \frac{1}{2} \cdot p}
+   {\frac{2-p}{4}} \\
+&= \frac{\frac{1}{8}}{\frac{2-p}{4}} \\
+&= \frac{1}{4-2p}
+\end{align*}
+$$
+
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
