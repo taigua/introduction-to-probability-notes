@@ -1365,6 +1365,69 @@ P(W|R) &= \frac{P(W \cap R)}{P(R)} \\
 $$
 
 
+## Problem 47
+设事件$W$表示参赛者赢得了汽车，事件$A$表示第$1$扇门里是汽车，事件$B$表示参赛者第一次更换的新门后面是汽车（stay-switch和switch-stay），事件$C$表示参赛者第二次更换的新门后面是汽车（switch-switch）。
+
+**(a)**
+
+参赛者选择stay-stay策略，赢得汽车的概率为：
+
+$P(W) = \frac{1}{4}$。
+
+**(b)**
+
+参赛者选择stay-switch策略，赢得汽车的概率为：
+
+$$
+\begin{align*}
+P(W) &= P(A)P(W|A) + P(A^c)P(W|A^c) \\
+&= P(A)(P(B|A)P(W|B,A) + P(B^c|A)P(W|B^c,A)) +
+   P(A^c)(P(B|A^c)P(W|B,A^c) + P(B^c|A^c)P(W|B^c,A^c)) \\
+&= \frac{1}{4}(0 \cdot 1 + 1 \cdot 0) + 
+   \frac{3}{4}(1 \cdot 1 + 0 \cdot 0) \\
+&= 0 + \frac{3}{4}
+&= \frac{3}{4}
+\end{align*}
+$$
+
+**(c)**
+
+参赛者选择switch-stay策略，赢得汽车的概率为：
+
+$$
+\begin{align*}
+P(W) &= P(A)P(W|A) + P(A^c)P(W|A^c) \\
+&= P(A)(P(B|A)P(W|B,A) + P(B^c|A)P(W|B^c,A)) +
+   P(A^c)(P(B|A^c)P(W|B,A^c) + P(B^c|A^c)P(W|B^c,A^c)) \\
+&= \frac{1}{4}(0 \cdot 1 + 1 \cdot 0) + 
+   \frac{3}{4}(\frac{1}{2} \cdot 1 + \frac{1}{2} \cdot 0) \\
+&= 0 + \frac{3}{8}
+&= \frac{3}{8}
+\end{align*}
+$$
+
+**(d)**
+
+参赛者选择switch-switch策略，赢得汽车的概率为：
+
+$$
+\begin{align*}
+P(W) &= P(A)P(W|A) + P(A^c)P(W|A^c) \\
+&= P(A)(B^c|A)(P(C|B^c,A)P(W|C,B^c,A) +  \\
+&\quad           P(C^c|B^c,A)P(W|C^c,B^c,A)) + \\
+&\quad P(A^c)(P(B|A^c)P(C^c|B,A^c)P(W|C^c,B,A^c) + \\
+&\quad        P(B^c|A^c)P(C|B^c,A^c)P(W|C,B^c,A^c)) \\
+&= \frac{1}{4}(1 \cdot 1 + 0 \cdot 0) +
+   \frac{3}{4}(\frac{1}{2} \cdot 0 \cdot 0 + \frac{1}{2} \cdot 1 \cdot 1) \\
+&= \frac{1}{4} + \frac{3}{8} \\
+&= \frac{5}{8}
+\end{align*}
+$$
+
+**(e)**
+
+综上，stay-switch是最佳策略。
+
 # First-step analysis and gambler's ruin
 
 # Simpson's paradox
